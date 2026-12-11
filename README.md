@@ -16,5 +16,5 @@ Sign in with your Outreach Engine account when your assistant asks.
 Documentation: https://outreach-engine-749339055081.us-west1.run.app/docs · Support: https://outreach-engine-749339055081.us-west1.run.app/support · Privacy: https://outreach-engine-749339055081.us-west1.run.app/privacy
 
 ---
-Version 0.4.0. This repository is generated from Outreach Engine's private source by `outreach plugin-export`.
+Version 0.4.1. This repository is generated from Outreach Engine's private source by `outreach plugin-export`.
 Don't edit it here; changes are overwritten on the next release.
