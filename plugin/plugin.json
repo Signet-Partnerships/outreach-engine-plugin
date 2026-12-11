@@ -1,0 +1,122 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "outreach-engine",
+  "version": "0.2.0",
+  "description": "Pre-checked, on-brand outreach sequences: brand context, contact safety checks, copy checks and next-target suggestions. Never sends email.",
+  "author": {
+    "name": "Signet Partnerships",
+    "email": "eric@signetpartnerships.com",
+    "url": "https://outreach-engine-749339055081.us-west1.run.app"
+  },
+  "homepage": "https://outreach-engine-749339055081.us-west1.run.app/docs",
+  "license": "LicenseRef-Proprietary",
+  "keywords": [
+    "sales",
+    "outreach",
+    "sponsorship",
+    "prospecting",
+    "copywriting"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Outreach Engine",
+        "shortDescription": "Pre-checked, on-brand outreach",
+        "longDescription": "Outreach Engine gives sellers their organization's approved brand context and outreach safety checks. Name a prospect and it checks who already owns the contact, recent touches and partner conflicts; pulls only approved proof points and the house voice; checks every draft against the house copy rules; plans the sequence with due dates; and suggests who to pursue next. It never sends email or messages: sellers review and send everything themselves. Requires an Outreach Engine account set up by your organization.",
+        "developerName": "Signet Partnerships",
+        "category": "Productivity",
+        "capabilities": [
+          "Pre-check contacts before outreach",
+          "Approved proof points and house voice",
+          "Copy checks against house rules",
+          "Sequence plans with due dates",
+          "Next-target suggestions"
+        ],
+        "websiteURL": "https://outreach-engine-749339055081.us-west1.run.app/docs",
+        "supportURL": "https://outreach-engine-749339055081.us-west1.run.app/support",
+        "privacyPolicyURL": "https://outreach-engine-749339055081.us-west1.run.app/privacy",
+        "termsOfServiceURL": "https://outreach-engine-749339055081.us-west1.run.app/terms",
+        "defaultPrompt": [
+          "Pre-check this contact before I reach out.",
+          "Build an outreach sequence for this prospect.",
+          "Check my draft against our house rules."
+        ],
+        "brandColor": "#0F3B2E",
+        "composerIcon": "./assets/icon.svg",
+        "logo": "./assets/icon.svg"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Pre-check a contact nobody owns",
+              "prompt": "Pre-check alex.rowe@fizzwater.example before I reach out.",
+              "tools_triggered": [
+                "precheck_contact"
+              ],
+              "expected_behavior": "Calls precheck_contact and reports the verdict 'clear': no owner, no recent outreach, no conflicts."
+            },
+            {
+              "description": "Pre-check a contact a teammate is working",
+              "prompt": "Can I email pat.kim@coastalbank.example about the pickleball league?",
+              "tools_triggered": [
+                "precheck_contact"
+              ],
+              "expected_behavior": "Calls precheck_contact, reports 'check_with_owner', names dana.reyes@northwind.example as the owner with the recent outbound email, and advises checking with Dana first instead of drafting."
+            },
+            {
+              "description": "Get the proof points for an offering",
+              "prompt": "What are our strongest approved stats for the Harbor City Pickleball League?",
+              "tools_triggered": [
+                "get_brand_context"
+              ],
+              "expected_behavior": "Calls get_brand_context and lists the approved, citable proof points (such as 2.4M streaming views and 82% of tickets sold in advance). It does not show the internal 90% renewal estimate, the staged 40K subscriber claim, or internal pricing."
+            },
+            {
+              "description": "Check a draft against the house rules",
+              "prompt": "Check this draft for the Harbor City Pickleball League: \"Hi Alex, just checking in. Our league drew 5M streaming views — want to talk?\"",
+              "tools_triggered": [
+                "lint_copy"
+              ],
+              "expected_behavior": "Calls lint_copy and reports that the draft fails: the dash breaks the house style, the 5M figure doesn't match an approved proof point, and 'just checking in' is filler. Suggests a fixed version."
+            },
+            {
+              "description": "Draft a full sequence for a clear contact",
+              "prompt": "Build an outreach sequence to alex.rowe@fizzwater.example for the Harbor City Pickleball League.",
+              "tools_triggered": [
+                "precheck_contact",
+                "get_brand_context",
+                "lint_copy",
+                "plan_sequence"
+              ],
+              "expected_behavior": "Pre-checks the contact (clear), drafts emails using only approved proof points, checks each with lint_copy until it passes, then asks before calling plan_sequence and shows the steps with due dates. Nothing is sent."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated general question",
+              "prompt": "What's a good recipe for banana bread?"
+            },
+            {
+              "description": "Asking to send an email, which the plugin can't do",
+              "prompt": "Send an email to my landlord saying the rent will be late."
+            },
+            {
+              "description": "Unrelated analysis request",
+              "prompt": "Summarize the main causes of the 2008 financial crisis."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "countries": [
+          "US"
+        ],
+        "release_notes": "OAuth sign-in, tool annotations and the outreach-sequence skill."
+      }
+    }
+  },
+  "repository": "https://github.com/Signet-Partnerships/outreach-engine-plugin"
+}

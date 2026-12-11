@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "outreach-engine": {
+      "type": "streamable-http",
+      "url": "https://outreach-engine-749339055081.us-west1.run.app/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://outreach-engine-749339055081.us-west1.run.app/authorize",
+            "tokenUrl": "https://outreach-engine-749339055081.us-west1.run.app/token",
+            "registrationUrl": "https://outreach-engine-749339055081.us-west1.run.app/register",
+            "client": {
+              "mode": "dcr"
+            },
+            "baseScopes": [
+              "outreach",
+              "openid",
+              "email",
+              "offline_access"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

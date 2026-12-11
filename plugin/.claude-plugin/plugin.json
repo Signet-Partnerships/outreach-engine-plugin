@@ -1,0 +1,26 @@
+{
+  "name": "outreach-engine",
+  "displayName": "Outreach Engine",
+  "version": "0.2.0",
+  "description": "Pre-checked, on-brand outreach sequences: brand context, contact safety checks, copy checks and next-target suggestions. Never sends email.",
+  "author": {
+    "name": "Signet Partnerships",
+    "email": "eric@signetpartnerships.com",
+    "url": "https://outreach-engine-749339055081.us-west1.run.app"
+  },
+  "homepage": "https://outreach-engine-749339055081.us-west1.run.app/docs",
+  "license": "LicenseRef-Proprietary",
+  "keywords": [
+    "sales",
+    "outreach",
+    "sponsorship",
+    "prospecting",
+    "copywriting"
+  ],
+  "icon": "./assets/icon.svg",
+  "documentationUrl": "https://outreach-engine-749339055081.us-west1.run.app/docs",
+  "supportUrl": "https://outreach-engine-749339055081.us-west1.run.app/support",
+  "privacyPolicyUrl": "https://outreach-engine-749339055081.us-west1.run.app/privacy",
+  "termsOfServiceUrl": "https://outreach-engine-749339055081.us-west1.run.app/terms",
+  "repository": "https://github.com/Signet-Partnerships/outreach-engine-plugin"
+}

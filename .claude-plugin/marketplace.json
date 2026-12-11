@@ -1,0 +1,17 @@
+{
+  "name": "signet-partnerships",
+  "description": "Signet Partnerships plugins for Claude, ChatGPT and Codex.",
+  "owner": {
+    "name": "Signet Partnerships",
+    "email": "eric@signetpartnerships.com",
+    "url": "https://outreach-engine-749339055081.us-west1.run.app"
+  },
+  "plugins": [
+    {
+      "name": "outreach-engine",
+      "source": "./plugin",
+      "description": "Pre-checked, on-brand outreach sequences. Never sends email.",
+      "category": "productivity"
+    }
+  ]
+}
