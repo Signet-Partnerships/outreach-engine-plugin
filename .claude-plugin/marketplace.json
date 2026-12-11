@@ -12,7 +12,7 @@
       "source": "./plugin",
       "description": "Pre-checked, on-brand outreach sequences. Never sends email.",
       "category": "productivity",
-      "version": "0.4.1"
+      "version": "0.4.2"
     }
   ]
 }

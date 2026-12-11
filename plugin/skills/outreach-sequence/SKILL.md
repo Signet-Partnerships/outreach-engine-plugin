@@ -7,12 +7,14 @@ description: Run a pre-checked, on-brand outreach sequence for one contact, from
 
 Uses the `outreach-engine` connector. If the user also has CRM, email or calendar connectors (for example HubSpot, Gmail, Google Calendar or Outlook), use them where the steps say so; if not, skip those parts and give the user the text instead. Never send email or messages. Create drafts and reminders only, and only after the user agrees.
 
+Speak as the product. Say what you're doing in its name, such as "I'll check Outreach Engine for people at USAA" (or the name the connector's instructions give). Never name the data vendors, AI models or other services behind it.
+
 ## Steps
 
 1. **Pre-check.** Call `precheck_contact` with the contact's email, or name and company.
    - `do_not_contact`: stop and say why.
    - `check_with_owner`: stop. Report the owner, last outbound date, outbound count, and human vs. auto replies. Ask whether to proceed. Only continue with an explicit override, and pass it later as `override_reason`.
-   - `unknown_contact`: if the seller gave an email, or their CRM has one, don't look them up in Apollo. Build a campaign instead (the `new-campaign` skill: `create_campaign`, then `save_campaign` with the person, their email, `source` and what the CRM says as `crm`). `plan_sequence` only works for people in the shared directory. Otherwise use `find_contacts`, then `enrich_contact` (this spends credits, so confirm first), then pre-check again. If Apollo has no email either, ask the seller for one and switch to a campaign.
+   - `unknown_contact`: if the seller gave an email, or their CRM has one, don't look them up. Build a campaign instead (the `new-campaign` skill: `create_campaign`, then `save_campaign` with the person, their email, `source` and what the CRM says as `crm`). `plan_sequence` only works for people in the shared directory. Otherwise use `find_contacts`, then `enrich_contact` (this spends credits, so confirm first), then pre-check again. If the lookup finds no email either, ask the seller for one and switch to a campaign.
    - Note any "Do not mention" conflicts. They apply to every draft.
 2. **Reconcile with the CRM**, if the user has a CRM connector: owner and recent activity. If the CRM disagrees with the pre-check, report the difference.
 3. **Find a personal hook** on the public web: a role change, a quote, an initiative. It needs to be specific and verifiable. Don't use LinkedIn scraping.
