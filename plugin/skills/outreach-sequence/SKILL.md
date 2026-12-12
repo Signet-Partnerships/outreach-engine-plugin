@@ -22,7 +22,7 @@ Speak as the product. Say what you're doing in its name, such as "I'll check Out
 5. **Draft** the emails in the template's steps. Default `email-li-3`: email, LinkedIn connect note, email, LinkedIn message, email.
    - Paragraph 1: the personal hook, then introduce the seller and the idea.
    - Paragraph 2: the value case with approved stats, then a 15 minute ask.
-6. **Check** every draft with `lint_copy` (pass `contact_email` and `offering`). Fix every error and re-run until `passed` is true. Fix warnings unless they're intentional.
+6. **Check** every draft with `lint_copy` (pass `contact_email`, `offering` and, for emails, `subject`). Fix every error and re-run until `passed` is true. Fix warnings unless they're intentional.
 7. **Plan** with `plan_sequence` once the user approves the drafts. Use the returned due dates.
 8. **Create drafts and reminders**, if the user has email and calendar connectors and agrees: Email 1 as a draft to the contact, later emails as "Re:" drafts, and one reminder per step at the start of the seller's day with any LinkedIn text in its description. Otherwise, list each step with its date and text.
 9. **Suggest next** with `suggest_next` (n=3). Present the names with their reasons and owners.
