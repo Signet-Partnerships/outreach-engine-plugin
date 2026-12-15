@@ -10,9 +10,9 @@
     {
       "name": "outreach-engine",
       "source": "./plugin",
-      "description": "Pre-checked, on-brand outreach sequences. Never sends email.",
+      "description": "Researched, pre-checked, on-brand outreach campaigns. Never sends email.",
       "category": "productivity",
-      "version": "0.4.6"
+      "version": "0.5.0"
     }
   ]
 }

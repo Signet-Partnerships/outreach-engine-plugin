@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "outreach-engine",
-  "version": "0.4.6",
-  "description": "Pre-checked, on-brand outreach sequences: brand context, contact safety checks, copy checks and next-target suggestions. Never sends email.",
+  "version": "0.5.0",
+  "description": "Researched, pre-checked, on-brand outreach campaigns: brand context, contact safety checks, copy checks and next-target suggestions. Never sends email.",
   "author": {
     "name": "Signet Partnerships",
     "email": "eric@signetpartnerships.com",
@@ -22,14 +22,14 @@
       "interface": {
         "displayName": "Outreach Engine",
         "shortDescription": "Pre-checked, on-brand outreach",
-        "longDescription": "Outreach Engine gives sellers their organization's approved brand context and outreach safety checks. Name a prospect and it checks who already owns the contact, recent touches and partner conflicts; pulls only approved proof points and the house voice; checks every draft against the house copy rules; plans the sequence with due dates; and suggests who to pursue next. It never sends email or messages: sellers review and send everything themselves. Requires an Outreach Engine account set up by your organization.",
+        "longDescription": "Outreach Engine gives sellers their organization's approved brand context and outreach safety checks. Start a campaign aimed at one account and it researches the account, proposes a thesis, finds and pre-checks the people (who already owns each contact, recent touches, partner conflicts), pulls only approved proof points and the house voice, writes every touch and checks it against the house copy rules. It never sends email or messages: sellers review and send everything themselves. Requires an Outreach Engine account set up by your organization.",
         "developerName": "Signet Partnerships",
         "category": "Productivity",
         "capabilities": [
           "Pre-check contacts before outreach",
           "Approved proof points and house voice",
           "Copy checks against house rules",
-          "Sequence plans with due dates",
+          "Account campaigns with a thesis and every touch drafted",
           "Next-target suggestions"
         ],
         "websiteURL": "https://outreach-engine-749339055081.us-west1.run.app/docs",
@@ -38,7 +38,7 @@
         "termsOfServiceURL": "https://outreach-engine-749339055081.us-west1.run.app/terms",
         "defaultPrompt": [
           "Pre-check this contact before I reach out.",
-          "Build an outreach sequence for this prospect.",
+          "Start a new campaign.",
           "Check my draft against our house rules."
         ],
         "brandColor": "#0F3B2E",
@@ -81,15 +81,16 @@
               "expected_behavior": "Calls lint_copy and reports that the draft fails: the dash breaks the house style, the 5M figure doesn't match an approved proof point, and 'just checking in' is filler. Suggests a fixed version."
             },
             {
-              "description": "Draft a full sequence for a clear contact",
-              "prompt": "Build an outreach sequence to alex.rowe@fizzwater.example for the Harbor City Pickleball League.",
+              "description": "Start a campaign aimed at one account",
+              "prompt": "Start a new campaign for the Harbor City Pickleball League aimed at Fizzwater, with alex.rowe@fizzwater.example as the first person.",
               "tools_triggered": [
-                "precheck_contact",
+                "list_offerings",
+                "create_campaign",
                 "get_brand_context",
                 "lint_copy",
-                "plan_sequence"
+                "save_campaign"
               ],
-              "expected_behavior": "Pre-checks the contact (clear), drafts emails using only approved proof points, checks each with lint_copy until it passes, then asks before calling plan_sequence and shows the steps with due dates. Nothing is sent."
+              "expected_behavior": "Confirms the offering, asks before calling create_campaign, researches Fizzwater and proposes a thesis, drafts each touch using only approved proof points, checks each with lint_copy until it passes, and saves the campaign as a draft with save_campaign. Nothing is sent."
             }
           ],
           "negative": [
@@ -114,7 +115,7 @@
         "countries": [
           "US"
         ],
-        "release_notes": "OAuth sign-in, tool annotations and the outreach-sequence skill."
+        "release_notes": "Everything runs through campaigns now: the single-contact sequence skill and its sequence tools are removed."
       }
     }
   },

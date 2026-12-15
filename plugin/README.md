@@ -1,19 +1,18 @@
 # Outreach Engine plugin
 
-Outreach Engine helps sellers at sponsorship agencies, properties and brands run outreach that is pre-checked and on-brand. A seller names a prospect; the assistant checks whether a teammate already owns that contact, pulls the organization's approved proof points and house voice, drafts the sequence, checks every draft against the house copy rules, plans the steps with due dates, and suggests who to contact next.
+Outreach Engine helps sellers at sponsorship agencies, properties and brands run outreach that is pre-checked and on-brand. A seller starts a campaign aimed at one account; the assistant researches the account, proposes a thesis, finds the people and checks whether a teammate already owns each one, pulls the organization's approved proof points and house voice, writes every touch, and checks each draft against the house copy rules.
 
 It never sends email or messages. Sellers review and send everything themselves.
 
 ## What's in this plugin
 
 - **Skill `new-campaign`**: start or continue a campaign, one offering aimed at one account, with its thesis, people and checked copy for every touch.
-- **Skill `outreach-sequence`**: the step-by-step workflow for one contact.
 - **Connector `outreach-engine`**: a remote MCP server at the URL in `.mcp.json` (Claude) and `mcp.json` (ChatGPT and Codex). Nothing runs on your machine.
 
 ## What it sends, fetches and stores
 
-- The assistant sends tool arguments to the Outreach Engine server: a contact's email or name and company, draft text to check, an offering name, and sequence details. Drafts and reply text are checked and not stored; for replies only a classification is kept.
-- The server reads your organization's own data (proof points, copy rules, contacts, sequences) and, for contact search and enrichment, calls the organization's contact data provider.
+- The assistant sends tool arguments to the Outreach Engine server: a contact's email or name and company, draft text to check, an offering name, and campaign research, thesis, people and copy. Drafts and reply text are checked and not stored; for replies only a classification is kept.
+- The server reads your organization's own data (proof points, copy rules, contacts, campaigns) and, for contact search and enrichment, calls the organization's contact data provider.
 - It never connects to HubSpot, Gmail or your calendar. If you use those, they stay on your own connectors in your assistant.
 
 ## Install
