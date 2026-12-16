@@ -1,7 +1,7 @@
 {
   "name": "outreach-engine",
   "displayName": "Outreach Engine",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Researched, pre-checked, on-brand outreach campaigns: brand context, contact safety checks, copy checks and next-target suggestions. Never sends email.",
   "author": {
     "name": "Signet Partnerships",
